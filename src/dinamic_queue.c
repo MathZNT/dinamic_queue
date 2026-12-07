@@ -31,11 +31,11 @@ void enqueue(queue q, void* element){
     new->element = element;
     new->next = NULL;
 
-    if(filaIsEmpty(f)){
+    if(queueIsEmpty(f)){
         f->start = new;
         f->end = new;
     } else {
-        f->start->next = new;
+        f->end->next = new;
         f->end = new;
     }
 }
@@ -43,13 +43,13 @@ void enqueue(queue q, void* element){
 void* dequeue(queue q){
     struct queue* f = (struct queue*)q;
 
-    if(filaIsEmpty(f)){
+    if(queueIsEmpty(f)){
         return NULL;
     } else {
         Node* temp = f->start;
         f->start = f->start->next;
 
-        if(filaIsEmpty(f)){
+        if(queueIsEmpty(f)){
             f->end = NULL;
         }
 
@@ -59,7 +59,7 @@ void* dequeue(queue q){
     }
 }
 
-int filaIsEmpty(queue q){
+int queueIsEmpty(queue q){
     struct queue* f = (struct queue*)q;
 
     if(f->start == NULL){
@@ -69,10 +69,10 @@ int filaIsEmpty(queue q){
     }
 }
 
-void killFila(queue q){
+void killQueue(queue q){
     struct queue* f = (struct queue*)q;
 
-    while(!filaIsEmpty(f)){
+    while(!queueIsEmpty(f)){
         Node* aux = f->start;
         f->start = f->start->next;
         free(aux);
