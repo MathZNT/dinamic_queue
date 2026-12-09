@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "dinamic_queue.h"
+#include "dynamic_queue.h"
 
 typedef struct Node{
     void* element;
@@ -23,10 +23,11 @@ queue createQueue(void){
 }
 
 void enqueue(queue q, void* element){
+    if(!q || !element) return;
     struct queue* f = (struct queue*)q;
 
-    Node* new = (Node*)malloc(sizeof(Node));
-    if(new == NULL) return;
+    Node* new = (Node*)calloc(1, sizeof(Node));
+    if(!new) return;
 
     new->element = element;
     new->next = NULL;
@@ -41,6 +42,7 @@ void enqueue(queue q, void* element){
 }
 
 void* dequeue(queue q){
+    if(!q) return NULL;
     struct queue* f = (struct queue*)q;
 
     if(queueIsEmpty(f)){
@@ -53,13 +55,14 @@ void* dequeue(queue q){
             f->end = NULL;
         }
 
-        void* e = temp->element;
+        void* element = temp->element;
         free(temp);
-        return e;
+        return element;
     }
 }
 
 int queueIsEmpty(queue q){
+    if(!q) return 1;
     struct queue* f = (struct queue*)q;
 
     if(f->start == NULL){
@@ -70,6 +73,7 @@ int queueIsEmpty(queue q){
 }
 
 void killQueue(queue q){
+    if(!q) return;
     struct queue* f = (struct queue*)q;
 
     while(!queueIsEmpty(f)){
